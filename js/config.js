@@ -2,7 +2,7 @@
 export const USAHA = {
   nama: "Alpukat Kocok",
   tagline: "Creamy, segar, dikocok sampai ngangenin",
-  whatsapp: "6281234567890", // format 62..., tanpa + dan tanpa 0 di depan
+  whatsapp: "6282324788474", // format 62..., tanpa + dan tanpa 0 di depan
   instagram: "alpukatkocok",
   jam: { buka: 10, tutup: 21 }, // jam operasional (WIB)
 };
