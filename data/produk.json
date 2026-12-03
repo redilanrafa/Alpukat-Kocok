@@ -1,5 +1,5 @@
 [
-  {"id":1,"nama":"Alpukat Kocok Original","kategori":"kocok","harga":18000,"deskripsi":"Alpukat mentega, susu kental manis, es serut. Klasik yang selalu juara.","gambar":"img/original.svg","badge":"Klasik"},
+  {"id":1,"nama":"Alpukat Kocok Original","kategori":"kocok","harga":18000,"deskripsi":"Alpukat mentega, susu kental manis, es serut. Klasik yang selalu juara.","gambar":"img/original.jpg","badge":"Klasik"},
   {"id":2,"nama":"Alpukat Kocok Cokelat","kategori":"kocok","harga":20000,"deskripsi":"Alpukat creamy dengan siraman cokelat pekat yang melimpah.","gambar":"img/cokelat.svg","badge":"Best Seller"},
   {"id":3,"nama":"Alpukat Kocok Keju","kategori":"kocok","harga":22000,"deskripsi":"Perpaduan gurih keju dan manis alpukat, bikin nagih.","gambar":"img/keju.svg"},
   {"id":4,"nama":"Avocado Coffee","kategori":"spesial","harga":23000,"deskripsi":"Alpukat kocok dengan espresso. Segar sekaligus bikin melek.","gambar":"img/kopi.svg","badge":"Baru"},
