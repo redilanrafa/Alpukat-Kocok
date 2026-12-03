@@ -26,3 +26,12 @@ export function toast(teks) {
   clearTimeout(timer);
   timer = setTimeout(() => t.classList.remove("toast--tampil"), 2000);
 }
+
+// Tutup hanya bila klik benar-benar di backdrop (bukan di padding dialog)
+export function tutupBilaLuar(dlg) {
+  dlg.addEventListener("click", (e) => {
+    const r = dlg.getBoundingClientRect();
+    const di = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!di) dlg.close();
+  });
+}

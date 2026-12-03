@@ -9,6 +9,7 @@ const filterBox = document.querySelector("#filter-kategori");
 const cari = document.querySelector("#cari");
 let semua = [];
 let kategori = "semua";
+let permintaan = 0;
 
 function aturStatus(pesan, state) {
   statusBox.className = `status status--${state}`;
@@ -45,17 +46,19 @@ function buatFilter() {
 
 function tampilkan() {
   const kata = cari.value.trim().toLowerCase();
-  const hasil = semua.filter((p) => (kategori === "semua" || p.kategori === kategori) && p.nama.toLowerCase().includes(kata));
+  const hasil = semua.filter((p) => (kategori === "semua" || p.kategori === kategori) && `${p.nama} ${p.deskripsi ?? ""}`.toLowerCase().includes(kata));
   grid.replaceChildren(...hasil.map(kartu));
   if (hasil.length === 0) aturStatus("Menu yang kamu cari belum ada 😅", "empty");
   else aturStatus(`${hasil.length} menu siap dikocok.`, "success");
 }
 
 export async function muatMenu(url = "data/produk.json") {
+  const id = ++permintaan;
   aturStatus("Lagi ngocok menu…", "loading");
-  grid.replaceChildren();
+  semua = []; grid.replaceChildren(); filterBox.replaceChildren();
   try {
     const data = await ambilJSON(url);
+    if (id !== permintaan) return; // ada permintaan yang lebih baru
     if (!Array.isArray(data) || data.length === 0) {
       semua = []; filterBox.replaceChildren();
       return aturStatus("Menu belum tersedia, balik lagi nanti ya.", "empty");
@@ -63,6 +66,7 @@ export async function muatMenu(url = "data/produk.json") {
     semua = data; kategori = "semua";
     buatFilter(); tampilkan();
   } catch (g) {
+    if (id !== permintaan) return;
     aturStatus(`Gagal memuat menu: ${g.message}. Periksa koneksi lalu coba lagi.`, "error");
   }
 }

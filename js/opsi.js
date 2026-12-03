@@ -1,6 +1,6 @@
 // js/opsi.js — dialog kustomisasi minuman (ukuran, topping, gula, jumlah)
 import { UKURAN, TOPPING, GULA } from "./config.js";
-import { formatRupiah } from "./utils.js";
+import { formatRupiah, tutupBilaLuar } from "./utils.js";
 import { tambahItem } from "./keranjang.js";
 
 const dlg = document.querySelector("#dlg-opsi");
@@ -34,7 +34,7 @@ export function bukaOpsi(p) {
       `<label class="pil"><input type="radio" name="ukuran" value="${i}" ${i === 0 ? "checked" : ""}><span>${u.nama}${plus(u.tambah)}</span></label>`).join("");
     $("#opsi-topping").innerHTML = TOPPING.map((t, i) =>
       `<label class="pil"><input type="checkbox" name="topping" value="${i}"><span>${t.nama}${plus(t.harga)}</span></label>`).join("");
-    $("#opsi-gula").innerHTML = GULA.map((g) => `<option>${g}</option>`).join("");
+    $("#gula").innerHTML = GULA.map((g) => `<option>${g}</option>`).join("");
   }
   form.catatan.value = "";
   hitung();
@@ -45,7 +45,7 @@ form.addEventListener("change", () => aktif && hitung());
 $("#qty-kurang").addEventListener("click", () => { qty = Math.max(1, qty - 1); hitung(); });
 $("#qty-tambah").addEventListener("click", () => { qty = Math.min(20, qty + 1); hitung(); });
 $("[data-tutup]").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+tutupBilaLuar(dlg);
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();

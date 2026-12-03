@@ -13,7 +13,7 @@ $("#link-ig").href = `https://instagram.com/${USAHA.instagram}`;
 $("#link-ig").textContent = `@${USAHA.instagram}`;
 
 // Status buka/tutup (WIB)
-const jam = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Jakarta" }));
+const jam = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }));
 const buka = jam >= USAHA.jam.buka && jam < USAHA.jam.tutup;
 const status = $("#status-buka");
 status.textContent = buka

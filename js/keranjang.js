@@ -1,9 +1,10 @@
 // js/keranjang.js — state keranjang, drawer, dan checkout via WhatsApp
 import { USAHA } from "./config.js";
-import { el, formatRupiah, linkWA, simpan, muat, toast } from "./utils.js";
+import { el, formatRupiah, linkWA, simpan, muat, toast, tutupBilaLuar } from "./utils.js";
 
 const KUNCI = "alpukat-kocok:keranjang";
-let items = muat(KUNCI, []);
+const valid = (i) => i && typeof i.nama === "string" && Number.isFinite(i.harga) && Number.isInteger(i.qty) && i.qty > 0;
+let items = (() => { const d = muat(KUNCI, []); return Array.isArray(d) ? d.filter(valid).map((i) => ({ ...i, detail: i.detail ?? "", kunci: i.kunci ?? i.nama })) : []; })();
 
 const dlg = document.querySelector("#dlg-keranjang");
 const daftar = document.querySelector("#daftar-keranjang");
@@ -68,7 +69,7 @@ export function bukaKeranjang() { info.textContent = ""; dlg.showModal(); }
 
 document.querySelectorAll("[data-buka-keranjang]").forEach((b) => b.addEventListener("click", bukaKeranjang));
 dlg.querySelector("[data-tutup]").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+tutupBilaLuar(dlg);
 form.metode.forEach((r) =>
   r.addEventListener("change", () => (boxAlamat.hidden = form.metode.value !== "antar"))
 );
