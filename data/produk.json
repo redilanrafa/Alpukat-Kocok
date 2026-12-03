@@ -1,0 +1,8 @@
+[
+  {"id":1,"nama":"Alpukat Kocok Original","kategori":"kocok","harga":18000,"deskripsi":"Alpukat mentega, susu kental manis, es serut. Klasik yang selalu juara.","gambar":"img/original.svg","badge":"Klasik"},
+  {"id":2,"nama":"Alpukat Kocok Cokelat","kategori":"kocok","harga":20000,"deskripsi":"Alpukat creamy dengan siraman cokelat pekat yang melimpah.","gambar":"img/cokelat.svg","badge":"Best Seller"},
+  {"id":3,"nama":"Alpukat Kocok Keju","kategori":"kocok","harga":22000,"deskripsi":"Perpaduan gurih keju dan manis alpukat, bikin nagih.","gambar":"img/keju.svg"},
+  {"id":4,"nama":"Avocado Coffee","kategori":"spesial","harga":23000,"deskripsi":"Alpukat kocok dengan espresso. Segar sekaligus bikin melek.","gambar":"img/kopi.svg","badge":"Baru"},
+  {"id":5,"nama":"Alpukat Gula Aren","kategori":"spesial","harga":21000,"deskripsi":"Alpukat dengan sirup gula aren asli yang wangi dan legit.","gambar":"img/aren.svg"},
+  {"id":6,"nama":"Paket Berdua (2 gelas)","kategori":"paket","harga":38000,"deskripsi":"2 gelas Original ukuran reguler, hemat Rp 4.000.","gambar":"img/paket.svg","opsi":false,"badge":"Hemat"}
+]

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alpukat Kocok — pesan online, ambil atau antar.">
+  <title>Alpukat Kocok — Pesan Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#"><span>🥑</span> Alpukat Kocok</a>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#testimoni">Kata mereka</a>
+      <button type="button" class="btn btn--kecil" data-buka-keranjang>🛒 <b data-jumlah>0</b></button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero__teks">
+      <span id="status-buka" class="pil-status"></span>
+      <h1>Alpukat <em>Kocok</em><br>yang bikin hari kamu <u>happy</u> 🥑</h1>
+      <p id="tagline"></p>
+      <div class="hero__aksi">
+        <a class="btn" href="#menu">Pesan sekarang</a>
+        <a class="btn btn--ghost" href="#testimoni">Kata mereka</a>
+      </div>
+      <ul class="poin"><li>🌱 Alpukat segar</li><li>🚫 Tanpa pengawet</li><li>🛵 Bisa diantar</li></ul>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <img src="img/cokelat.svg" alt="" width="320" height="240">
+      <img src="img/original.svg" alt="" width="320" height="240">
+    </div>
+  </section>
+
+  <main>
+    <section id="menu" class="seksi" aria-labelledby="judul-menu">
+      <h2 id="judul-menu">Menu <em>Favorit</em></h2>
+      <div class="toolbar">
+        <input type="search" id="cari" placeholder="Cari menu…" aria-label="Cari menu">
+        <button type="button" id="btn-muat" class="btn btn--ghost btn--kecil">Muat ulang</button>
+      </div>
+      <div id="filter-kategori" class="filter" aria-label="Filter kategori"></div>
+      <p id="status-galeri" class="status" role="status" aria-live="polite">Menunggu data…</p>
+      <div id="grid-produk" class="grid"></div>
+    </section>
+
+    <section id="testimoni" class="seksi" aria-labelledby="judul-testi">
+      <h2 id="judul-testi">Kata <em>mereka</em></h2>
+      <div id="grid-testimoni" class="grid grid--testi"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="logo"><span>🥑</span> Alpukat Kocok</p>
+    <p>Instagram <a id="link-ig" href="#"></a></p>
+    <p>© <span id="tahun"></span> Alpukat Kocok. Dikocok dengan cinta.</p>
+  </footer>
+
+  <button type="button" id="bar-keranjang" class="bar" data-buka-keranjang hidden>
+    <span>🛒 <b data-jumlah>0</b> item</span>
+    <span>Lihat keranjang · <b id="bar-total"></b></span>
+  </button>
+
+  <!-- Dialog opsi minuman -->
+  <dialog id="dlg-opsi" class="sheet" aria-labelledby="opsi-judul">
+    <form id="form-opsi" method="dialog">
+      <button type="button" class="tutup" data-tutup aria-label="Tutup">✕</button>
+      <img id="opsi-gambar" class="opsi__gambar" width="320" height="240" alt="">
+      <h3 id="opsi-judul"></h3>
+      <p id="opsi-deskripsi" class="muted"></p>
+      <div id="opsi-pilihan">
+        <fieldset><legend>Ukuran</legend><div id="opsi-ukuran" class="pils"></div></fieldset>
+        <fieldset><legend>Topping</legend><div id="opsi-topping" class="pils"></div></fieldset>
+        <div class="field"><label for="gula">Level gula</label><select id="gula" name="gula"></select></div>
+      </div>
+      <div class="field"><label for="catatan-opsi">Catatan (opsional)</label>
+        <input type="text" id="catatan-opsi" name="catatan" placeholder="Mis. es dipisah"></div>
+      <div class="stepper stepper--besar">
+        <button type="button" id="qty-kurang" aria-label="Kurangi">−</button>
+        <span id="qty">1</span>
+        <button type="button" id="qty-tambah" aria-label="Tambah">+</button>
+      </div>
+      <button type="submit" id="btn-tambah" class="btn btn--lebar"></button>
+    </form>
+  </dialog>
+
+  <!-- Dialog keranjang + checkout -->
+  <dialog id="dlg-keranjang" class="sheet" aria-labelledby="judul-keranjang">
+    <button type="button" class="tutup" data-tutup aria-label="Tutup">✕</button>
+    <h3 id="judul-keranjang">Keranjang kamu</h3>
+    <div id="daftar-keranjang"></div>
+    <p class="total">Total <strong id="total-keranjang"></strong></p>
+    <form id="form-checkout" novalidate>
+      <div class="field"><label for="nama">Nama</label>
+        <input type="text" id="nama" name="nama" autocomplete="name" placeholder="Minimal 3 karakter"></div>
+      <fieldset><legend>Metode</legend>
+        <div class="pils">
+          <label class="pil"><input type="radio" name="metode" value="ambil" checked><span>Ambil di tempat</span></label>
+          <label class="pil"><input type="radio" name="metode" value="antar"><span>Antar (ongkir via WA)</span></label>
+        </div>
+      </fieldset>
+      <div class="field" id="box-alamat" hidden><label for="alamat">Alamat lengkap</label>
+        <textarea id="alamat" name="alamat" rows="2" placeholder="Jalan, nomor, patokan"></textarea></div>
+      <div class="field"><label for="catatan">Catatan pesanan</label>
+        <input type="text" id="catatan" name="catatan" placeholder="Opsional"></div>
+      <p id="status-checkout" class="status" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn--lebar">Pesan via WhatsApp</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
