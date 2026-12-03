@@ -3,7 +3,7 @@ export const USAHA = {
   nama: "Alpukat Kocok",
   tagline: "Creamy, segar, dikocok sampai ngangenin",
   whatsapp: "6282324788474", // format 62..., tanpa + dan tanpa 0 di depan
-  instagram: "alpukatkocok",
+  instagram: "rafa.redilan",
   jam: { buka: 10, tutup: 21 }, // jam operasional (WIB)
 };
 export const UKURAN = [
